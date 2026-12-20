@@ -1,0 +1,21 @@
+{
+  // Live Worker name. A deploy with this config updates the live site.
+  "name": "topix2-dewitt",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // The Worker handles the admin page (with security headers) and the API.
+    // Other page files are served directly as static assets.
+    "run_worker_first": ["/admin", "/admin/*", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      // TODO: replace with the real name and id from `npx wrangler d1 list`.
+      "database_name": "topix2",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
