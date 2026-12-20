@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ed">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Topix2</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Topix2 home"><span class="brand-mark">t2</span><span>topix<span class="brand-two">2</span></span></a>
+    <div class="town-pill"><span class="live-dot"></span><select id="admin-county-picker" class="town-picker county-picker" aria-label="Choose an Arkansas county"><option>Loading counties…</option></select><select id="admin-town-picker" class="town-picker board-picker" aria-label="Choose a board to administer"><option>Loading boards…</option></select></div>
+    <a class="admin-link" id="public-board-link" href="/">Public board <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="admin-shell">
+    <section class="login-card" id="login-card" hidden>
+      <p class="eyebrow">PRIVATE ADMIN PAGE</p>
+      <h1>Welcome back.</h1>
+      <p>This page connects to the selected town board and its activity record.</p>
+      <form id="login-form"><label>Admin password<input name="password" type="password" autocomplete="current-password" required></label><button class="button button-dark" type="submit">Sign in <span aria-hidden="true">→</span></button><p class="form-message" id="login-message" role="status"></p></form>
+      <p class="setup-hint">Use the admin password configured for this board. Do not share it.</p>
+    </section>
+    <section id="admin-app" hidden>
+      <div class="admin-title-row"><div><p class="eyebrow" id="admin-town-label">PRIVATE ADMIN PAGE · DEWITT, ARKANSAS</p><h1>Board desk</h1><p class="admin-intro">Review submissions, respond to reports, and see the board’s activity history.</p></div><button class="button button-outline" id="logout" type="button">Sign out</button></div>
+      <div class="admin-stats" id="stats"></div>
+      <nav class="admin-tabs" id="admin-tabs" aria-label="Admin sections">
+        <button type="button" data-tab="queue" class="active">Review queue <span id="queue-count"></span></button>
+        <button type="button" data-tab="board">All posts</button>
+        <button type="button" data-tab="reports">Reports <span id="report-count"></span></button>
+        <button type="button" data-tab="activity">Activity log</button>
+      </nav>
+      <div id="admin-content" class="admin-content" aria-live="polite"></div>
+    </section>
+    <p class="admin-back"><a id="admin-back-board" href="/">← Back to the board</a></p>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ed">
+  <meta name="description" content="An anonymous community message board for DeWitt, Arkansas.">
+  <title>Topix2 — DeWitt, Arkansas</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Topix2 home"><span class="brand-mark">t2</span><span>topix<span class="brand-two">2</span></span></a>
+    <div class="town-pill"><span class="live-dot"></span><select id="county-picker" class="town-picker county-picker" aria-label="Choose an Arkansas county"><option>Loading counties…</option></select><select id="town-picker" class="town-picker board-picker" aria-label="Choose a community or county board"><option>Loading boards…</option></select></div>
+    <a class="admin-link" id="admin-link" href="/admin">Admin <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR TOWN. YOUR BOARD.</p>
+        <h1>What’s happening<br>in <span id="town-name">DeWitt?</span></h1>
+        <p class="hero-intro">A place for neighbors to ask, share, and keep up with the town. Post anonymously. Be decent to each other.</p>
+        <button class="button button-dark" id="open-composer" type="button">Start a conversation <span aria-hidden="true">↗</span></button>
+      </div>
+      <aside class="hero-card" aria-label="About this board">
+        <div class="card-scribble" aria-hidden="true">✳</div>
+        <p class="card-kicker">A LITTLE LOCAL SPACE</p>
+        <p class="card-title" id="town-card-title">DeWitt, Arkansas</p>
+        <p class="card-copy">Neighbors talking about the things happening right here.</p>
+        <div class="card-rule"></div>
+        <p class="card-foot"><span>NO ACCOUNT NEEDED</span><span>POSTS REVIEWED</span></p>
+      </aside>
+    </section>
+    <section class="community-note shell" aria-label="Community guidelines">
+      <span class="note-icon" aria-hidden="true">✳</span>
+      <p><strong>Keep it neighborly.</strong> No names, addresses, private details, threats, or targeted harassment. New posts and replies are reviewed before they appear.</p>
+      <a href="#guidelines">Our guidelines <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="board-section shell" id="board">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE LOCAL BOARD</p><h2>Talk of the town</h2></div>
+        <label class="search-wrap"><span class="sr-only">Search discussions</span><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a conversation" autocomplete="off"></label>
+      </div>
+      <div class="board-toolbar">
+        <div class="filter-list" id="filters" role="group" aria-label="Filter discussions"></div>
+        <span class="board-count" id="board-count"></span>
+      </div>
+      <div id="feed" class="feed" aria-live="polite"><div class="loading-card" id="loading-card">Opening the DeWitt board…</div></div>
+    </section>
+    <section class="composer-section shell" id="composer-section" hidden>
+      <div class="composer-card">
+        <div class="composer-heading"><div><p class="eyebrow">YOUR VOICE, ANONYMOUSLY</p><h2>Start a conversation</h2></div><button class="icon-button" id="close-composer" type="button" aria-label="Close post form">×</button></div>
+        <form id="post-form">
+          <label>What’s it about?<select name="category" required><option value="">Choose a category</option><option>Community</option><option>Question</option><option>Events</option><option>Lost &amp; found</option><option>Local business</option></select></label>
+          <label>Give it a short title<input name="title" maxlength="90" minlength="5" placeholder="What would you like neighbors to know?" required></label>
+          <label>Your post<textarea name="body" maxlength="1800" minlength="10" rows="5" placeholder="Share the details. Please leave out names and private information." required></textarea></label>
+          <div class="form-footer"><span>Posts are anonymous and reviewed before they appear.</span><button class="button button-dark" type="submit">Send for review <span aria-hidden="true">→</span></button></div>
+          <p class="form-message" id="post-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section class="guidelines shell" id="guidelines">
+      <div><p class="eyebrow">A GOOD PLACE TO TALK</p><h2>Make room for<br>good neighbors.</h2></div>
+      <div class="guideline-list">
+        <p><span>01</span> Talk about ideas and events, not private people.</p>
+        <p><span>02</span> Leave out names, home addresses, phone numbers, and private details.</p>
+        <p><span>03</span> No threats, targeted harassment, or accusations about identifiable people.</p>
+        <p><span>04</span> Use the report link if something does not belong here.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand brand-small" href="/"><span class="brand-mark">t2</span><span>topix<span class="brand-two">2</span></span></a><span id="footer-town">A community board for DeWitt, Arkansas.</span><a href="/admin">Board administration</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
