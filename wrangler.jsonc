@@ -13,9 +13,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      // TODO: replace with the real name and id from `npx wrangler d1 list`.
-      "database_name": "topix2",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_name": "topix2-dewitt",
+      "database_id": "8e1216bb-47c1-4c62-ad67-9e9229ef3f60"
     }
   ]
 }
