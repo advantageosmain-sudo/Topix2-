@@ -1,27 +1,29 @@
-<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f2ed">
   <meta name="robots" content="noindex, nofollow">
   <title>Admin — Topix2</title>
-  <link rel="stylesheet" href="https://topix2-dewitt.advantage-os-main.workers.dev/styles.css">
-  <script src="https://topix2-dewitt.advantage-os-main.workers.dev/admin.js" defer=""></script>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/admin.js" defer></script>
 </head>
 <body class="admin-body">
   <header class="site-header">
-    <a class="brand" href="https://topix2-dewitt.advantage-os-main.workers.dev/" aria-label="Topix2 home"><span class="brand-mark">t2</span><span>topix<span class="brand-two">2</span></span></a>
-    <div class="town-pill"><span class="live-dot"></span><select id="admin-county-picker" class="town-picker county-picker" aria-label="Choose an Arkansas county"><option value="arkansas">Arkansas County</option><option value="ashley">Ashley County</option><option value="baxter">Baxter County</option><option value="benton">Benton County</option><option value="boone">Boone County</option><option value="bradley">Bradley County</option><option value="calhoun">Calhoun County</option><option value="carroll">Carroll County</option><option value="chicot">Chicot County</option><option value="clark">Clark County</option><option value="clay">Clay County</option><option value="cleburne">Cleburne County</option><option value="cleveland">Cleveland County</option><option value="columbia">Columbia County</option><option value="conway">Conway County</option><option value="craighead">Craighead County</option><option value="crawford">Crawford County</option><option value="crittenden">Crittenden County</option><option value="cross">Cross County</option><option value="dallas">Dallas County</option><option value="desha">Desha County</option><option value="drew">Drew County</option><option value="faulkner">Faulkner County</option><option value="franklin">Franklin County</option><option value="fulton">Fulton County</option><option value="garland">Garland County</option><option value="grant">Grant County</option><option value="greene">Greene County</option><option value="hempstead">Hempstead County</option><option value="hot-spring">Hot Spring County</option><option value="howard">Howard County</option><option value="independence">Independence County</option><option value="izard">Izard County</option><option value="jackson">Jackson County</option><option value="jefferson">Jefferson County</option><option value="johnson">Johnson County</option><option value="lafayette">Lafayette County</option><option value="lawrence">Lawrence County</option><option value="lee">Lee County</option><option value="lincoln">Lincoln County</option><option value="little-river">Little River County</option><option value="logan">Logan County</option><option value="lonoke">Lonoke County</option><option value="madison">Madison County</option><option value="marion">Marion County</option><option value="miller">Miller County</option><option value="mississippi">Mississippi County</option><option value="monroe">Monroe County</option><option value="montgomery">Montgomery County</option><option value="nevada">Nevada County</option><option value="newton">Newton County</option><option value="ouachita">Ouachita County</option><option value="perry">Perry County</option><option value="phillips">Phillips County</option><option value="pike">Pike County</option><option value="poinsett">Poinsett County</option><option value="polk">Polk County</option><option value="pope">Pope County</option><option value="prairie">Prairie County</option><option value="pulaski">Pulaski County</option><option value="randolph">Randolph County</option><option value="saline">Saline County</option><option value="scott">Scott County</option><option value="searcy">Searcy County</option><option value="sebastian">Sebastian County</option><option value="sevier">Sevier County</option><option value="sharp">Sharp County</option><option value="st-francis">St. Francis County</option><option value="stone">Stone County</option><option value="union">Union County</option><option value="van-buren">Van Buren County</option><option value="washington">Washington County</option><option value="white">White County</option><option value="woodruff">Woodruff County</option><option value="yell">Yell County</option></select><select id="admin-town-picker" class="town-picker board-picker" aria-label="Choose a board to administer"><optgroup label="County board"><option value="arkansas-county">County-wide board</option></optgroup><optgroup label="Communities"><option value="almyra-ar">Almyra</option><option value="dewitt-ar">DeWitt</option><option value="gillett-ar">Gillett</option><option value="humphrey-ar">Humphrey</option><option value="st-charles-ar">St. Charles</option><option value="stuttgart-ar">Stuttgart</option></optgroup></select></div>
-    <a class="admin-link" id="public-board-link" href="https://topix2-dewitt.advantage-os-main.workers.dev/">Public board <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="/" aria-label="Topix2 home"><span class="brand-mark">t2</span><span>topix<span class="brand-two">2</span></span></a>
+    <div class="town-pill"><span class="live-dot"></span><select id="admin-county-picker" class="town-picker county-picker" aria-label="Choose an Arkansas county"><option>Loading counties…</option></select><select id="admin-town-picker" class="town-picker board-picker" aria-label="Choose a board to administer"><option>Loading boards…</option></select></div>
+    <a class="admin-link" id="public-board-link" href="/">Public board <span aria-hidden="true">↗</span></a>
   </header>
   <main class="admin-shell">
-    <section class="login-card" id="login-card">
+    <section class="login-card" id="login-card" hidden>
       <p class="eyebrow">PRIVATE ADMIN PAGE</p>
       <h1>Welcome back.</h1>
       <p>This page connects to the selected town board and its activity record.</p>
-      <form id="login-form"><label>Admin password<input name="password" type="password" autocomplete="current-password" required=""></label><button class="button button-dark" type="submit">Sign in <span aria-hidden="true">→</span></button><p class="form-message" id="login-message" role="status"></p></form>
+      <form id="login-form"><label>Admin password<input name="password" type="password" autocomplete="current-password" required></label><button class="button button-dark" type="submit">Sign in <span aria-hidden="true">→</span></button><p class="form-message" id="login-message" role="status"></p></form>
       <p class="setup-hint">Use the admin password configured for this board. Do not share it.</p>
     </section>
-    <section id="admin-app">
+    <section id="admin-app" hidden>
       <div class="admin-title-row"><div><p class="eyebrow" id="admin-town-label">PRIVATE ADMIN PAGE · DEWITT, ARKANSAS</p><h1>Board desk</h1><p class="admin-intro">Review submissions, respond to reports, and see the board’s activity history.</p></div><button class="button button-outline" id="logout" type="button">Sign out</button></div>
       <div class="admin-stats" id="stats"></div>
       <nav class="admin-tabs" id="admin-tabs" aria-label="Admin sections">
@@ -32,8 +34,8 @@
       </nav>
       <div id="admin-content" class="admin-content" aria-live="polite"></div>
     </section>
-    <p class="admin-back"><a id="admin-back-board" href="https://topix2-dewitt.advantage-os-main.workers.dev/">← Back to the board</a></p>
+    <p class="admin-back"><a id="admin-back-board" href="/">← Back to the board</a></p>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-</body></html>
+</body>
+</html>
