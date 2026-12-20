@@ -13,7 +13,7 @@ Topix2 is a community discussion board application. This repository tracks the a
 ## Repository scope
 
 - `src/index.js` is the Worker JavaScript source retrieved from Cloudflare.
-- Static frontend assets are served through the Cloudflare `ASSETS` binding. They have not yet been mirrored into this repository.
+- `public/index.html`, `public/admin.html`, `public/styles.css`, `public/app.js`, and `public/admin.js` are read-only copies retrieved from the deployed `ASSETS` binding. They were added for source backup; no live deployment was changed.
 - A reproducible deployment configuration has not been added yet because the exact asset inventory and D1 resource identifier still need to be captured.
 - This repository is public. Do not commit passwords, API tokens, session values, private user data, database exports, or other secrets.
 
